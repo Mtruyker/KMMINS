@@ -1,0 +1,254 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AdmissionPredictorCSharp.ViewModels"
+        x:Class="AdmissionPredictorCSharp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="1120"
+        Height="760"
+        MinWidth="980"
+        MinHeight="660"
+        Title="Прогнозирование поступления абитуриента"
+        Background="#EEF3F8"
+        Foreground="#1F2937"
+        FontFamily="Segoe UI">
+    <Window.Styles>
+        <Style Selector=":is(NumericUpDown), :is(ComboBox), :is(TextBox)">
+            <Setter Property="BorderBrush" Value="#B9C7D6" />
+        </Style>
+        <Style Selector=":is(NumericUpDown):error, :is(ComboBox):error, :is(TextBox):error">
+            <Setter Property="BorderBrush" Value="#E53E3E" />
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#263241" />
+        </Style>
+        <Style Selector="TextBlock.h1">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#102033" />
+        </Style>
+        <Style Selector="TextBlock.sectionTitle">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Foreground" Value="#152A40" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#243244" />
+            <Setter Property="BorderBrush" Value="#B9C7D6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#EEF6FF" />
+            <Setter Property="BorderBrush" Value="#5B9DE6" />
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#2563A9" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#2563A9" />
+        </Style>
+        <Style Selector="Button.primary:pointerover">
+            <Setter Property="Background" Value="#1F5593" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="NumericUpDown">
+            <Setter Property="Width" Value="150" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#152231" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Width" Value="280" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#152231" />
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="#263241" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#152231" />
+            <Setter Property="SelectionBrush" Value="#CFE7FF" />
+        </Style>
+        <Style Selector="TextBox.logBox">
+            <Setter Property="Background" Value="#111827" />
+            <Setter Property="Foreground" Value="#E5EEF8" />
+            <Setter Property="BorderBrush" Value="#111827" />
+        </Style>
+        <Style Selector="TabControl">
+            <Setter Property="Background" Value="#EEF3F8" />
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="Foreground" Value="#506173" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Padding" Value="16,9" />
+        </Style>
+        <Style Selector="TabItem:selected">
+            <Setter Property="Foreground" Value="#173B62" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="DataGrid">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#1F2937" />
+            <Setter Property="BorderBrush" Value="#B9C7D6" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#E1E8F0" />
+            <Setter Property="VerticalGridLinesBrush" Value="#E1E8F0" />
+        </Style>
+        <Style Selector="Border.panel">
+            <Setter Property="BorderBrush" Value="#CED8E4" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Background" Value="#FFFFFF" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Background="#EEF3F8">
+        <Border DockPanel.Dock="Top" Padding="20,16" Background="#FFFFFF" BorderBrush="#CAD6E3" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="6,*" ColumnSpacing="14">
+                <Border Background="#2563A9" CornerRadius="3" />
+                <StackPanel Grid.Column="1" Spacing="3">
+                    <TextBlock Classes="h1"
+                               Text="Нейросетевая экспертная система для приемной комиссии"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="Прогноз вероятности поступления абитуриента после 9 класса"
+                               Foreground="#5B6B7C"
+                               FontSize="13"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Margin="14">
+            <TabItem Header="Обучение">
+                <Grid RowDefinitions="Auto,*" Margin="12" RowSpacing="12">
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <TextBlock Classes="sectionTitle" Text="Параметры обучения" />
+                            <WrapPanel Orientation="Horizontal">
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Эпохи" Margin="0,0,0,4" />
+                                    <NumericUpDown Minimum="100" Maximum="3000" Increment="50" Value="{Binding Epochs}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Нейроны скрытого слоя" Margin="0,0,0,4" />
+                                    <NumericUpDown Minimum="4" Maximum="64" Increment="2" Value="{Binding HiddenLayers}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="Скорость обучения" Margin="0,0,0,4" />
+                                    <NumericUpDown Minimum="0.01" Maximum="0.5" Increment="0.01" Value="{Binding LearningRate}" FormatString="0.00" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="8">
+                                    <Button Classes="primary" Content="Обучить нейросеть" Command="{Binding TrainCommand}" />
+                                    <Button Content="Сохранить модель" Click="SaveModelButton_OnClick" IsEnabled="{Binding !IsBusy}"/>
+                                    <Button Content="Загрузить модель" Click="LoadModelButton_OnClick" IsEnabled="{Binding !IsBusy}"/>
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Classes="panel">
+                        <Grid RowDefinitions="Auto,*">
+                            <TextBlock Classes="sectionTitle" Text="Журнал обучения" />
+                            <TextBox Classes="logBox"
+                                     Grid.Row="1"
+                                     FontFamily="Consolas"
+                                     FontSize="13"
+                                     IsReadOnly="True"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     Text="{Binding LogText}"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Прогноз">
+                <Grid ColumnDefinitions="380,*" Margin="12" ColumnSpacing="14">
+                    <Border Classes="panel">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Classes="sectionTitle" Text="Данные абитуриента после 9 класса" />
+                                <TextBlock Text="Средний балл аттестата" />
+                                <NumericUpDown Minimum="3" Maximum="5" Increment="0.01" Value="{Binding AvgCertificate}" FormatString="0.00" Margin="0,4,0,10" />
+                                <TextBlock Text="Оценка по математике" />
+                                <NumericUpDown Minimum="2" Maximum="5" Increment="1" Value="{Binding MathGrade}" Margin="0,4,0,10" />
+                                <TextBlock Text="Оценка по русскому языку" />
+                                <NumericUpDown Minimum="2" Maximum="5" Increment="1" Value="{Binding RussianGrade}" Margin="0,4,0,10" />
+                                <TextBlock Text="Оценка по профильному предмету" />
+                                <NumericUpDown Minimum="2" Maximum="5" Increment="1" Value="{Binding ProfileGrade}" Margin="0,4,0,10" />
+                                <TextBlock Text="Специальность" />
+                                <ComboBox ItemsSource="{Binding Specialties}" SelectedItem="{Binding SelectedSpecialty}" Margin="0,4,0,10" />
+                                <TextBlock Text="Форма обучения" />
+                                <ComboBox ItemsSource="{Binding Forms}" SelectedItem="{Binding SelectedForm}" Margin="0,4,0,10" />
+                                <TextBlock Text="Количество мест" />
+                                <NumericUpDown Minimum="10" Maximum="120" Increment="1" Value="{Binding Places}" Margin="0,4,0,10" />
+                                <TextBlock Text="Конкурс, чел./место" />
+                                <NumericUpDown Minimum="1" Maximum="8" Increment="0.1" Value="{Binding Competition}" FormatString="0.0" Margin="0,4,0,10" />
+                                <TextBlock Text="Проходной балл прошлого года" />
+                                <NumericUpDown Minimum="3" Maximum="5" Increment="0.01" Value="{Binding PassScore}" FormatString="0.00" Margin="0,4,0,10" />
+                                <CheckBox IsChecked="{Binding HasBenefit}" Content="Есть льгота" Margin="0,6,0,4" />
+                                <CheckBox IsChecked="{Binding HasOlympiad}" Content="Есть олимпиадное достижение" Margin="0,0,0,12" />
+                                <Button Classes="primary" Content="Получить прогноз" HorizontalAlignment="Stretch" Command="{Binding PredictCommand}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <Border Grid.Column="1" Classes="panel">
+                        <Grid RowDefinitions="Auto,Auto,*">
+                            <TextBlock Classes="sectionTitle" Text="Результат" />
+                            <StackPanel Grid.Row="1" Margin="0,0,0,14">
+                                <TextBlock Text="{Binding ResultHeader}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#132235" />
+                                <TextBlock Text="{Binding ProbabilityText}" FontSize="15" Margin="0,10,0,0" TextWrapping="Wrap" Foreground="#425466" />
+                            </StackPanel>
+                            <TextBox Grid.Row="2"
+                                     IsReadOnly="True"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     Text="{Binding RecommendationText}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Данные">
+                <Grid RowDefinitions="Auto,*" Margin="12" RowSpacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Загрузить CSV" Click="LoadCsvButton_OnClick" IsEnabled="{Binding !IsBusy}"/>
+                        <Button Content="Сохранить демо CSV" Click="SaveCsvButton_OnClick" IsEnabled="{Binding !IsBusy}"/>
+                        <Button Content="Сгенерировать демо-данные" Command="{Binding GenerateDataCommand}" />
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Records}"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              GridLinesVisibility="All"
+                              HeadersVisibility="Column"
+                              CanUserResizeColumns="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ср. балл" Binding="{Binding AvgCertificate}" Width="80" />
+                            <DataGridTextColumn Header="Матем." Binding="{Binding MathGrade}" Width="70" />
+                            <DataGridTextColumn Header="Русский" Binding="{Binding RussianGrade}" Width="80" />
+                            <DataGridTextColumn Header="Проф." Binding="{Binding ProfileGrade}" Width="70" />
+                            <DataGridTextColumn Header="Специальность" Binding="{Binding Specialty}" Width="240" />
+                            <DataGridTextColumn Header="Форма" Binding="{Binding EducationForm}" Width="120" />
+                            <DataGridTextColumn Header="Места" Binding="{Binding Places}" Width="70" />
+                            <DataGridTextColumn Header="Конкурс" Binding="{Binding Competition}" Width="80" />
+                            <DataGridTextColumn Header="Прох. балл" Binding="{Binding PreviousPassScore}" Width="90" />
+                            <DataGridTextColumn Header="Льгота" Binding="{Binding BenefitText}" Width="70" />
+                            <DataGridTextColumn Header="Олимп." Binding="{Binding OlympiadText}" Width="70" />
+                            <DataGridTextColumn Header="Итог" Binding="{Binding ResultText}" Width="230" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
